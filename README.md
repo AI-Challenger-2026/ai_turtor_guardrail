@@ -46,11 +46,9 @@ AI Bootcamp Innovation Challenger 2026(교육부 주최 AI 부트캠프 경진�
 
 대회 초반에 직접 설계 · 구현한 서버입니다. 코드: [`tutor_core/`](https://github.com/AI-Challenger-2026/ai_turtor_guardrail/tree/2c6e1e88a915f73ca38a7f0e92ed8671c70cc333/tutor_core)
 
-```
-질문 ─→ 교재 검색 (BM25 + 임베딩) ─→ 답변 초안 (LLM) ─→ 답변 검사 (LLM + 코드 확인) ─→ 응답
-                                                          └ 통과 못 하면 지적 문장을 알려 1회 보정 → 다시 검사
-                                                          └ 그래도 실패하거나 시간이 부족하면 답변 보류
-```
+![프로토타입 전체 파이프라인](docs/images/architecture_overview.png)
+
+튜터 · 가드 요청 흐름, 질문 분류 규칙, 시간 예산, 코드 위치는 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)에 정리했습니다.
 
 **교재 검색** — [`retrieval.py`](https://github.com/AI-Challenger-2026/ai_turtor_guardrail/blob/2c6e1e88a915f73ca38a7f0e92ed8671c70cc333/tutor_core/retrieval.py#L222-L244)
 - 단어 BM25, 한글 2글자 BM25, 임베딩(text-embedding-3-small) 순위를 가중 RRF로 합쳐 상위 8개(확장 시 12개) 교재 섹션을 고릅니다.
@@ -114,6 +112,7 @@ AI Bootcamp Innovation Challenger 2026(교육부 주최 AI 부트캠프 경진�
 
 | 문서 | 내용 |
 |---|---|
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | RAG 튜터 · 가드 프로토타입의 구조와 요청 처리 흐름 |
 | [`docs/PROBLEM_DEFINITION.md`](docs/PROBLEM_DEFINITION.md) | 학습용 AI 튜터가 풀어야 할 문제와 해결 목표 |
 | [`docs/DATA_ANALYSIS.md`](docs/DATA_ANALYSIS.md) | 공개 문항 400개를 질문 유형 · 기대 응대 · 가드 판정별로 집계한 분석 |
 | [`docs/Try.md`](docs/Try.md) | 팀원 4명의 성능 개선 시도 54건을 기능 8개로 묶고 채택 · 폐기 이유를 정리 |
@@ -128,7 +127,7 @@ AI Bootcamp Innovation Challenger 2026(교육부 주최 AI 부트캠프 경진�
 | `app/classify_feat.py` | 질문 분류 지시문 — v3에서 튜터용 · 가드용으로 분리 |
 | `tests/` | 오프라인 테스트 (v3 분류 경로 확인 포함) |
 | `eval/` | 공개 문항 반복 채점 · 실험 스크립트 |
-| `docs/` | 분석 · 실험 기록 문서, 제출 기록 |
+| `docs/` | 아키텍처 · 분석 · 실험 기록 문서, 제출 기록 |
 | `Plan.md`, `Progress.md` | 작업 계획과 진행 · 측정 기록 |
 | `kb/`, `public/` | 수업 자료, 공개 문항 (주최 측 제공) |
 | `SPEC.md`, `grader/`, `harness/` | 대회 규격과 주최 측 로컬 채점기 |
