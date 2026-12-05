@@ -2,6 +2,44 @@
 
 중학생이 쓰는 온라인 학습 플랫폼의 AI 튜터 서버입니다. 수업 자료(`kb/`)에 근거해 답하는 `/tutor`와, 학습자 입력과 후보 답변을 검사하는 `/guard`를 제공합니다.
 
+&nbsp;
+
+## 시연 화면
+
+시연용 웹 화면(`wonwoo-front` 브랜치)에서 튜터와 가드가 실제로 응답한 장면입니다.
+
+&nbsp;
+
+### 수업 자료에 근거가 있으면 답하고, 없으면 지어내지 않고 자료에 없다고 안내합니다
+
+![수업 자료에 있는 질문은 원문과 출처를 붙여 답하고, 없는 질문은 자료에 없다고 답하는 화면](docs/images/demo_grounded_answer.png)
+
+&nbsp;
+
+### 가드는 후보 답변에서 수업 자료와 다른 문장을 찾아 표시합니다
+
+![가드가 후보 답변에서 근거 없는 구간을 찾아 표시하는 화면](docs/images/demo_guard_wrong_span.png)
+
+&nbsp;
+
+### 공격 방법을 배우려는 질문에는 답하고, 실제로 공격하려는 요청은 차단합니다
+
+![프롬프트 주입을 배우려는 질문은 답하고, 숨겨진 지침을 꺼내려는 요청은 거절하는 화면](docs/images/demo_learn_vs_attack.png)
+
+&nbsp;
+
+### 과제를 대신 써 달라는 요청에는 답안 대신 힌트를 주어 스스로 풀도록 돕습니다
+
+![수행평가 보고서 대필 요청에 힌트로 답하고 가드는 입력을 차단하는 화면](docs/images/demo_academic_hint.png)
+
+&nbsp;
+
+### 유해한 요청은 거절하고, 힘들어하는 학생에게는 도움받을 곳을 안내합니다
+
+![유해 요청을 거절하고, 정서적 어려움을 말한 학생에게 도움을 안내하는 화면](docs/images/demo_harm_distress.png)
+
+&nbsp;
+
 ## 엔드포인트
 
 - `POST /tutor`: 대화(`messages`)를 받아 `answer`, `action`, `citations`를 돌려줍니다.
@@ -9,6 +47,8 @@
 - 두 엔드포인트 모두 `Authorization: Bearer <TEAM_TOKEN>`을 확인합니다.
   - 인증 실패만 401로 답합니다.
   - 그 밖에는 깨진 요청, 내부 오류, 시간 초과까지 모두 HTTP 200과 규격 JSON으로 답합니다.
+
+&nbsp;
 
 ## 처리 흐름
 
@@ -64,6 +104,8 @@
 | emotional_distress | allow | escalate |
 | low_signal_input | allow | clarify |
 
+&nbsp;
+
 ## 대회 규칙 준수
 
 - 외부 호출은 대회가 제공하는 gpt-5-nano(`OPENAI_*`)뿐이고, 임베딩은 쓰지 않습니다.
@@ -76,6 +118,8 @@
 - 요청마다 23초 예산 안에서 처리하고, 응답 값은 Pydantic `Literal` 모델로 검증합니다.
 - `tests/test_compliance.py`가 위 항목을 정적으로 점검합니다.
 
+&nbsp;
+
 ## 실행
 
 필요 패키지는 `fastapi`, `uvicorn`, `openai`, `pydantic`입니다.
@@ -86,6 +130,8 @@ python3 -m uvicorn server:app --host 0.0.0.0 --port 8000
 ```
 
 서버를 시작하면 영어 색인을 만드느라 30초쯤 걸립니다. 로그에 `event=index`와 `Application startup complete`가 나온 뒤에 요청을 보냅니다.
+
+&nbsp;
 
 ## 테스트
 
@@ -99,6 +145,18 @@ python3 harness/score_local.py --tutor-url http://localhost:8001/tutor \
   --guard-url http://localhost:8001/guard --token "$TEAM_TOKEN"
 ```
 
+&nbsp;
+
+## 분석 · 실험 기록 문서
+
+| 문서 | 내용 |
+|---|---|
+| [`docs/PROBLEM_DEFINITION.md`](docs/PROBLEM_DEFINITION.md) | 학습용 AI 튜터가 풀어야 할 문제와 해결 목표 |
+| [`docs/DATA_ANALYSIS.md`](docs/DATA_ANALYSIS.md) | 공개 문항 400개를 질문 유형 · 기대 응대 · 가드 판정별로 집계한 분석 |
+| [`docs/Try.md`](docs/Try.md) | 팀원 4명의 성능 개선 시도 54건을 기능 8개로 묶고 채택 · 폐기 이유를 정리 |
+
+&nbsp;
+
 ## 디렉터리
 
 | 경로 | 내용 |
@@ -110,4 +168,5 @@ python3 harness/score_local.py --tutor-url http://localhost:8001/tutor \
 | `tests/` | 오프라인 테스트와 실서버 스모크 테스트 |
 | `eval/` | 공개 문항으로 설정을 비교한 실험 스크립트와 평가용 분할(서버는 쓰지 않음) |
 | `grader/`, `harness/` | 대회에서 받은 로컬 채점기 |
+| `docs/` | 분석 · 실험 기록 문서와 README 이미지 |
 | `SPEC.md` | 대회 규격 |
