@@ -93,7 +93,7 @@ AI Bootcamp Innovation Challenger 2026(교육부 주최 AI 부트캠프 경진�
 
 - v3 총점은 400문항 5회 채점 평균 92.86점입니다.
 - **한계**: 가드 지표는 모두 좋아졌지만, 튜터의 대필 대응은 v2보다 줄었습니다(36 → 32회). 튜터 지시문은 v2와 같아 원인은 확인하지 못했습니다.
-- 실험 과정과 회차별 기록: [`Plan.md`](Plan.md), [`Progress.md`](Progress.md)
+- 실험 계획: [`Plan.md`](Plan.md) / v1 · v2 · v3 측정 기록: [`Progress.md`의 2026-11-21 기록](Progress.md#2026-11-21-1906-kst--v1-기준-버전과-v2-검증-이력)
 
 &nbsp;
 
